@@ -41,7 +41,7 @@ async def to_code(config):
     await cg.register_component(var, config)
     
     # Add ESP-IDF components
-    if CORE.using_esp_idf:
+    if getattr(CORE, "using_toolchain_esp_idf", getattr(CORE, "using_esp_idf", False)):
         # WebSocket client component
         # Note: esp_websocket_client is a subdirectory in esp-protocols
         # We need to add the entire repository and reference the component path

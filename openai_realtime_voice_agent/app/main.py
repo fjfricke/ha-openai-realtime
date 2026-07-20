@@ -9,6 +9,7 @@ from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.runner import PipelineRunner
 from pipecat.pipeline.task import PipelineTask
 from pipecat.services.openai.realtime.llm import OpenAIRealtimeLLMService
+from app.reconnecting_llm import ReconnectingOpenAIRealtimeLLMService
 from pipecat.transports.websocket.server import WebsocketServerTransport
 from app.mcp_service import HomeAssistantMCPService
 from app.disconnect_tool import get_disconnect_tool_definition, create_disconnect_tool_handler
@@ -225,7 +226,7 @@ class Application:
             logger.info(f"🔧 Creating session with {len(all_tools)} tools: {[tool.get('name', 'unknown') for tool in all_tools]}")
             
             # Create new service instance
-            self.openai_service = OpenAIRealtimeLLMService(
+            self.openai_service = ReconnectingOpenAIRealtimeLLMService(
                 api_key=self.openai_api_key,
                 model="gpt-realtime",
                 session_properties=session_properties,
