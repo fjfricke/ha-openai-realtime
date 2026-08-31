@@ -3,6 +3,32 @@
 ESPHome configuration for ESP32/ESP32-S3 devices to connect to the OpenAI Realtime Voice Agent server.
 It is mainly based on https://github.com/esphome/home-assistant-voice-pe.
 
+## Using a Remote GitHub Package Reference
+
+If you reference this client from another ESPHome project with a GitHub package reference
+(e.g. `github://fjfricke/ha-openai-realtime/home-assistant-voice-pe@main`), two assets that work in this repository are not pulled automatically:
+
+- The local ESPHome components `voice_assistant_webrtc` and `voice_assistant_websocket`.
+- The wake sound file `wake_sound.flac`.
+
+Perform the following one-time setup before compiling a project that uses the remote package:
+
+1. Clone or download this repository (or the required files from GitHub).
+2. Copy the component folders into your ESPHome project's `components/` directory (the same `components/` directory referenced by your configuration):
+
+   ```bash
+   cp -R home-assistant-voice-pe/esphome/components/voice_assistant_webrtc <your-esp-home-project>/components/
+   cp -R home-assistant-voice-pe/esphome/components/voice_assistant_websocket <your-esp-home-project>/components/
+   ```
+
+3. Copy the wake sound file into the same directory as your ESPHome YAML configuration (or the directory your configuration expects):
+
+   ```bash
+   cp home-assistant-voice-pe/wake_sound.flac <your-esp-home-project>/
+   ```
+
+After these files exist locally, the remote package reference can resolve the component paths and the `wake_sound.flac` asset without requiring a full local clone of the client.
+
 ## Prerequisites
 
 - ESPHome 2025.11.0 or higher
